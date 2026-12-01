@@ -49,8 +49,8 @@ If there are no modules, the GPA shows as 0.0.
 
 1. Clone the repository:
    ```bash
-   git clone <your-repo-url>
-   cd <your-repo-folder>
+   git clone <https://github.com/AhmadRPStudent/GPA-Calculator.git>
+   cd <GPA-Calculator>
    ```
 2. Install dependencies:
    ```bash
