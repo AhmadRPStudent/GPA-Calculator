@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { StatusBar, Button, FlatList, StyleSheet, Text, TouchableOpacity, View, Alert } from 'react-native';
 import { datasource } from './Data.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -8,12 +8,22 @@ const styles = StyleSheet.create({
         fontSize: 15,
         margin: 10,
         textAlign: 'center',
+        color: 'white',
     },
     opacityStyle: {
-        borderWidth: 1,
+        borderWidth: 2,
+        borderColor: 'lightpink',
+        backgroundColor: '#D71920',
     },
     buttonView: {
+        flexDirection: 'column',
+        alignItems: 'center',
         margin: 10,
+    },
+    viewStyle: {
+        margin: 10,
+        flex: 1,
+        backgroundColor: '#FFFFFF',
     },
 });
 
@@ -31,12 +41,7 @@ const Home = ({ navigation }) => {
         }
     };
 
-    // load on first render, and reload every time Home is focused again
-    useEffect(() => {
-        getData();
-        const unsubscribe = navigation.addListener("focus", getData);
-        return unsubscribe;
-    }, []);
+    getData();
 
     const calculateGPA = () => {
         if (mydata.length == 0) {
@@ -64,17 +69,17 @@ const Home = ({ navigation }) => {
     };
 
     return (
-        <View>
+        <View style={styles.viewStyle}>
             <StatusBar />
             <FlatList data={mydata} renderItem={renderItem} />
             <View style={styles.buttonView}>
-                <Button title="Add New Module" onPress={() => {
+                <Button title="Add New Module" color="black" onPress={() => {
                     let datastr = JSON.stringify(mydata);
                     navigation.navigate("Add", { datastring: datastr });
                 }} />
             </View>
             <View style={styles.buttonView}>
-                <Button title="Calculate GPA" onPress={calculateGPA} />
+                <Button title="Calculate GPA" color="pink" onPress={calculateGPA} />
             </View>
         </View>
     );
