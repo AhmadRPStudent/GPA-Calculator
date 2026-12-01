@@ -1,70 +1,83 @@
-import React, {useState} from 'react';
-import {StatusBar, Button, SectionList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { StatusBar, Button, FlatList, StyleSheet, Text, TouchableOpacity, View, Alert } from 'react-native';
 import { datasource } from './Data.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const styles = StyleSheet.create({
-	textStyle: {
-    	fontSize: 15,
-    	margin: 10,
-   		textAlign: 'left',
- 	 },
-   opacityStyle: {
-      borderWidth: 1,
-   },
-   headerText: {
-    fontSize: 20,
-    margin: 10,
-    textAlign: 'center',
-    fontWeight:'bold',
-  },
+    textStyle: {
+        fontSize: 15,
+        margin: 10,
+        textAlign: 'center',
+    },
+    opacityStyle: {
+        borderWidth: 1,
+    },
+    buttonView: {
+        margin: 10,
+    },
 });
 
-const Home  = ({navigation}) => {
+const gradePoints = { A: 4, B: 3, C: 2, D: 1, F: 0 };
 
-    const [mydata, setMydata] = useState([])
+const Home = ({ navigation }) => {
+    const [mydata, setMydata] = useState([]);
 
-    const getData = async() => {
-      let datastr = await AsyncStorage.getItem("alphadata");
-      if(datastr!=null){
-        let jsondata = JSON.parse(datastr)
-        setMydata(jsondata);
-      } else {
-        setMydata(datasource)
-      }
-    };
-
-    getData();
-
-    const renderItem = ({item, index, section}) => {
-      return (
-      <TouchableOpacity style={styles.opacityStyle}
-      onPress={()=>
-        {
-          let str = JSON.stringify(mydata);
-          navigation.navigate("Edit",{index:index, type:section.title, key:item.key, datastring:str})
+    const getData = async () => {
+        let datastr = await AsyncStorage.getItem("gpadata");
+        if (datastr != null) {
+            setMydata(JSON.parse(datastr));
+        } else {
+            setMydata(datasource);
         }
-      }>
-      <Text style={styles.textStyle}>{item.key}</Text>
-      </TouchableOpacity>
-      );
     };
 
-   return (
-    <View>
-      <StatusBar/>
-      <SectionList sections={mydata} renderItem={renderItem} 
-      renderSectionHeader={({section:{title,bgcolor}})=>(
-      <Text style={[styles.headerText,{backgroundColor:bgcolor}]}>
-        {title}
-      </Text>
-      )}/>
-      <Button title='Add Letter'onPress={()=>{
-        let datastr =JSON.stringify(mydata)
-        navigation.navigate("Add",{datastring:datastr});
-        }}/>
-    </View>
-  );
+    // load on first render, and reload every time Home is focused again
+    useEffect(() => {
+        getData();
+        const unsubscribe = navigation.addListener("focus", getData);
+        return unsubscribe;
+    }, []);
+
+    const calculateGPA = () => {
+        if (mydata.length == 0) {
+            Alert.alert("Overall GPA: 0.0");
+            return;
+        }
+        let total = 0;
+        for (let i = 0; i < mydata.length; i++) {
+            total = total + gradePoints[mydata[i].grade];
+        }
+        let gpa = total / mydata.length;
+        Alert.alert("Overall GPA: " + gpa.toFixed(1));
+    };
+
+    const renderItem = ({ item, index }) => {
+        return (
+            <TouchableOpacity style={styles.opacityStyle}
+                onPress={() => {
+                    let str = JSON.stringify(mydata);
+                    navigation.navigate("Edit", { index: index, key: item.key, grade: item.grade, datastring: str });
+                }}>
+                <Text style={styles.textStyle}>Module:{item.key} - Grade:{item.grade}</Text>
+            </TouchableOpacity>
+        );
+    };
+
+    return (
+        <View>
+            <StatusBar />
+            <FlatList data={mydata} renderItem={renderItem} />
+            <View style={styles.buttonView}>
+                <Button title="Add New Module" onPress={() => {
+                    let datastr = JSON.stringify(mydata);
+                    navigation.navigate("Add", { datastring: datastr });
+                }} />
+            </View>
+            <View style={styles.buttonView}>
+                <Button title="Calculate GPA" onPress={calculateGPA} />
+            </View>
+        </View>
+    );
 };
 
 export default Home;

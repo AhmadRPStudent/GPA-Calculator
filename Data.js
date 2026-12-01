@@ -1,15 +1,8 @@
-const datasource = [ 
-    {data:[
-        {key: 'a'},
-        {key: 'e'},
-    ],
-    title:"Vowels", bgcolor:"skyblue"},
-    {data:[
-        {key: 'b'},
-        {key: 'c'},
-        {key: 'd'},
-    ],
-    title:"Consonants", bgcolor:"khaki"}
-    ];
+const datasource = [
+    {key: 'C110', grade: 'A'},
+    {key: 'C337', grade: 'D'},
+    {key: 'C346', grade: 'C'},
+    {key: 'G107', grade: 'B'},
+];
 
-    export {datasource}
+export { datasource };
