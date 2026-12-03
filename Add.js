@@ -3,6 +3,7 @@ import { View, Text, TextInput, Button, StatusBar } from "react-native";
 import { Picker } from "@react-native-picker/picker";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+
 const Add = ({ navigation, route }) => {
     const [code, setCode] = useState("");
     const [grade, setGrade] = useState("A");
@@ -25,7 +26,7 @@ const Add = ({ navigation, route }) => {
                 <Picker.Item label="D" value="D" />
                 <Picker.Item label="F" value="F" />
             </Picker>
-            <Button title="Submit"
+            <Button title="Submit" color="black"
                 onPress={() => {
                     let mydata = JSON.parse(route.params.datastring);
                     mydata.push({ key: code, grade: grade });

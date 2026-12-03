@@ -1,7 +1,26 @@
-import { Text, TextInput, Button, View, Alert, StatusBar } from "react-native";
+import { Text, TextInput, Button, View, Alert, StatusBar, StyleSheet } from "react-native";
 import { Picker } from "@react-native-picker/picker";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useState } from "react";
+
+const styles = StyleSheet.create({
+    textStyle: {
+        fontSize: 15,
+        margin: 10,
+        textAlign: 'center',
+        color: 'white',
+    },
+    buttonView: {
+        flexDirection: 'column',
+        alignItems: 'center',
+        margin: 5,
+    },
+    viewStyle: {
+        margin: 10,
+        flex: 1,
+        backgroundColor: '#FFFFFF',
+    },
+});
 
 const Edit = ({ navigation, route }) => {
     const [code, setCode] = useState(route.params.key);
@@ -25,9 +44,9 @@ const Edit = ({ navigation, route }) => {
                 <Picker.Item label="D" value="D" />
                 <Picker.Item label="F" value="F" />
             </Picker>
-            <View style={{ flexDirection: "row" }}>
-                <View style={{ margin: 10, flex: 1 }}>
-                    <Button title="Save"
+            <View>
+                <View style={styles.buttonView}>
+                    <Button title="Save" color="black"
                         onPress={() => {
                             let mydata = JSON.parse(route.params.datastring);
                             mydata[route.params.index].key = code;
@@ -35,7 +54,7 @@ const Edit = ({ navigation, route }) => {
                             setData(JSON.stringify(mydata));
                         }}
                     />
-                    <Button title="Delete"
+                    <Button title="Delete" color="pink"
                         onPress={() => {
                             Alert.alert("Are you sure?", " ",
                                 [{
